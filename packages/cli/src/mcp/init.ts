@@ -26,7 +26,8 @@ export const MCP_CLIENTS = [
 export type McpClient = (typeof MCP_CLIENTS)[number]
 
 export function isMcpClient(value: string): value is McpClient {
-  return MCP_CLIENTS.some((client) => client === value)
+  const known: ReadonlyArray<string | null | undefined> = MCP_CLIENTS
+  return known.includes(value)
 }
 
 const COMMAND = "npx"

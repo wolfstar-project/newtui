@@ -20,7 +20,8 @@ const PACKAGE_MANAGERS: readonly PackageManager[] = [
 const PM_STORAGE_KEY = "newt-ui:tabs:pm"
 
 function isPackageManager(value: string | null): value is PackageManager {
-  return PACKAGE_MANAGERS.some((candidate) => candidate === value)
+  const known: ReadonlyArray<string | null | undefined> = PACKAGE_MANAGERS
+  return known.includes(value)
 }
 
 export function CopyButton({

@@ -13,7 +13,8 @@ export const MIGRATIONS = ["rtl"] as const
 export type Migration = (typeof MIGRATIONS)[number]
 
 export function isMigration(value: string): value is Migration {
-  return MIGRATIONS.some((migration) => migration === value)
+  const known: ReadonlyArray<string | null | undefined> = MIGRATIONS
+  return known.includes(value)
 }
 
 export interface MigrateOptions {

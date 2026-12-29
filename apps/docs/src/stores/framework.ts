@@ -15,7 +15,8 @@ export type Framework = (typeof FRAMEWORKS)[number]
 export const FRAMEWORK_STORAGE_KEY = "newt-ui:framework"
 
 export function isFramework(value: string | null): value is Framework {
-  return FRAMEWORKS.some((candidate) => candidate === value)
+  const known: ReadonlyArray<string | null | undefined> = FRAMEWORKS
+  return known.includes(value)
 }
 
 export const $framework = atom<Framework>("react")

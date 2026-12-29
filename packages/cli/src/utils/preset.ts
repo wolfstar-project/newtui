@@ -125,7 +125,8 @@ export class PresetError extends Error {
 }
 
 export function isPresetTemplate(value: string): value is PresetTemplate {
-  return PRESET_TEMPLATES.some((template) => template === value)
+  const known: ReadonlyArray<string | null | undefined> = PRESET_TEMPLATES
+  return known.includes(value)
 }
 
 /** The template `init` can scaffold for this preset, if there is one. */

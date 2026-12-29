@@ -159,17 +159,20 @@ export const TAILWIND_CONFIG_CANDIDATES = [
 ] as const
 
 export function isCommandName(value: string | undefined): value is CommandName {
-  return COMMANDS.some((command) => command === value)
+  const known: ReadonlyArray<string | null | undefined> = COMMANDS
+  return known.includes(value)
 }
 
 export function isFrameworkName(
   value: string | undefined
 ): value is FrameworkName {
-  return FRAMEWORKS.some((framework) => framework === value)
+  const known: ReadonlyArray<string | null | undefined> = FRAMEWORKS
+  return known.includes(value)
 }
 
 export function isBundlerName(value: string | undefined): value is BundlerName {
-  return BUNDLERS.some((bundler) => bundler === value)
+  const known: ReadonlyArray<string | null | undefined> = BUNDLERS
+  return known.includes(value)
 }
 
 /** Read a flag that expects a value, ignoring `--flag` used without one. */
