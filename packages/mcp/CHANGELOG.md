@@ -1,5 +1,11 @@
 # @newtui/mcp
 
+## 0.1.5
+
+### Patch Changes
+
+- [#121](https://github.com/wolfstar-project/newtui/pull/121) [`3e09e1f`](https://github.com/wolfstar-project/newtui/commit/3e09e1f646f647ed59f9553cce9c9f9e0b27ebb4) - fix(deps): update all non-major dependencies Thanks [@renovate](https://github.com/apps/renovate)!
+
 ## 0.1.4
 
 ### Patch Changes
